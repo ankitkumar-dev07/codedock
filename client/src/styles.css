@@ -1,0 +1,295 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font: 13px/1.45 "Segoe UI", system-ui, sans-serif;
+  background: #fff;
+  color: #1f1f1c;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  background: #fff;
+  border: 1px solid #c9c7c0;
+  border-radius: 3px;
+  padding: 6px 10px;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  border-color: #1f1f1c;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.primary {
+  background: #1f5c46;
+  border-color: #1f5c46;
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid #1f5c46;
+  outline-offset: 1px;
+}
+
+/* Login page */
+.auth-page {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  min-height: 100vh;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8vw;
+  background: #f4f3ef;
+  border-right: 1px solid #dddbd3;
+}
+
+.intro b {
+  font: 600 15px Consolas, monospace;
+}
+
+.intro h1 {
+  font-size: 30px;
+  line-height: 1.25;
+  max-width: 420px;
+}
+
+.intro ul {
+  padding-left: 18px;
+  color: #55544e;
+  line-height: 2;
+}
+
+.auth {
+  width: 100%;
+  max-width: 360px;
+  margin: auto;
+  padding: 24px;
+  display: grid;
+  gap: 14px;
+}
+
+.auth h2 {
+  margin: 6px 0 0;
+  font-size: 22px;
+}
+
+.auth label {
+  display: grid;
+  gap: 5px;
+  font-weight: 600;
+}
+
+.auth input {
+  width: 100%;
+  padding: 10px;
+  font-weight: 400;
+}
+
+.auth .primary {
+  padding: 10px;
+}
+
+.auth p {
+  margin: 0;
+  color: #a12622;
+}
+
+.auth small {
+  color: #6b6a63;
+  margin-top: -8px;
+}
+
+.tabs {
+  display: flex;
+  border-bottom: 1px solid #dddbd3;
+}
+
+.tabs button {
+  flex: 1;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+}
+
+.tabs button.on {
+  border-bottom-color: #1f5c46;
+  font-weight: 600;
+}
+
+.password {
+  display: flex;
+  gap: 6px;
+  font-weight: 400;
+}
+
+/* Main layout */
+.shell {
+  display: grid;
+  grid-template-columns: 220px 1fr 300px;
+  min-height: 100vh;
+}
+
+nav,
+aside {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 10px;
+  background: #f4f3ef;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+nav {
+  border-right: 1px solid #dddbd3;
+}
+
+aside {
+  border-left: 1px solid #dddbd3;
+  gap: 8px;
+}
+
+/* Sidebar */
+nav b {
+  font: 600 15px Consolas, monospace;
+  margin: 0 6px 10px;
+}
+
+nav button {
+  text-align: left;
+  background: transparent;
+  border-color: transparent;
+  font-family: Consolas, monospace;
+}
+
+nav button:hover:not(:disabled) {
+  background: #e9e7e0;
+  border-color: transparent;
+}
+
+nav button.on {
+  background: #fff;
+  border-color: #dddbd3;
+  box-shadow: inset 3px 0 #1f5c46;
+}
+
+/* Editor area */
+main {
+  min-width: 0;
+  padding: 0 14px 14px;
+}
+
+header {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 48px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #dddbd3;
+}
+
+header span {
+  margin-right: auto;
+  font-family: Consolas, monospace;
+}
+
+main > button {
+  margin: 8px 8px 0 0;
+}
+
+pre {
+  white-space: pre-wrap;
+  margin: 0;
+  font: 12.5px/1.6 Consolas, monospace;
+}
+
+hr {
+  width: 100%;
+  border: 0;
+  border-top: 1px solid #dddbd3;
+}
+
+iframe {
+  width: 100%;
+  height: 75vh;
+  margin-top: 8px;
+  border: 1px solid #c9c7c0;
+  background: #fff;
+}
+
+/* Popup */
+.popup {
+  width: min(360px, 90vw);
+  padding: 20px;
+  border: 1px solid #c9c7c0;
+  border-radius: 6px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+  color: #1f1f1c;
+}
+
+.popup::backdrop {
+  background: rgba(31, 31, 28, 0.4);
+}
+
+.popup h3 {
+  margin: 0 0 14px;
+  font-size: 15px;
+}
+
+.popup input {
+  width: 100%;
+  padding: 9px;
+}
+
+.popup div {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.popup .danger {
+  background: #a12622;
+  border-color: #a12622;
+  color: #fff;
+}
+
+/* Mobile */
+@media (max-width: 850px) {
+  .shell {
+    grid-template-columns: 1fr;
+    align-content: start;
+  }
+
+  nav,
+  aside {
+    border: 0;
+    border-bottom: 1px solid #dddbd3;
+  }
+
+  .auth-page {
+    grid-template-columns: 1fr;
+  }
+
+  .intro {
+    display: none;
+  }
+}
