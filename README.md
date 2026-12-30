@@ -1,27 +1,191 @@
-# CodeDock
+# 🧑‍💻 CodeDock — AI-Powered Browser Code Editor
 
-A workspace for building software. This is a core release.
+**Write code. See it live. Understand it better.**
 
-## Included
+CodeDock is a browser-based code editor that lets users create projects, edit files, preview web pages instantly and get help from an AI assistant.
 
-Accounts (bcrypt, JWT in HTTP-only cookie), projects, files, Monaco editor, AI explain / change / review / debug / plan with diff approval.
+Built with React, Node.js, Express and MongoDB, it brings an editor, secure accounts, live preview and AI assistance into one platform.
 
-## Not yet built
+🔗 **[Live Demo](https://codedock-wxz7.onrender.com)** *(free hosting, so the first load may take up to a minute)*
 
-Landing page, dashboard, password reset, profile and settings, LangGraph Python agents, test runner and code execution, GitHub integration, Socket.IO, Redis/BullMQ, Docker, saved history. Styling is plain CSS, not Tailwind.
+---
 
-## Run locally (Node 22+)
+## ✨ Key Features
 
-1. `cp .env.example .env` and fill it in. For MongoDB Atlas, create a free cluster and database user, allow your IP, and copy the connection string.
-2. `npm install`
-3. `npm run dev:server` and, in a second terminal, `npm run dev:client`. Open http://localhost:5173.
+- **Projects & Files** — Create, save and delete projects and files.
+- **Code Editor** — Monaco Editor, the editor that powers VS Code.
+- **Live Preview** — Run HTML, CSS and JavaScript in a sandboxed frame.
+- **AI Assistant** — Explain, change, review, debug and plan.
+- **Diff Approval** — Compare AI changes before applying them.
+- **Project-Aware AI** — Uses other project files as reference, within a size limit.
+- **Secure Authentication** — Accounts with protected API routes.
 
-For Ollama, run `ollama pull <model>` and set AI_BASE_URL and AI_MODEL.
+---
 
-## Deploy on Render
+## 🛠️ Tech Stack
 
-Push to GitHub, create a Blueprint from `render.yaml`, enter the variables, and allow Render's outbound IPs in Atlas. A hosted app cannot reach Ollama on your computer.
+### Frontend
+- React.js
+- Vite
+- Monaco Editor
+- CSS
 
-## API (`/api/v1`)
+### Backend
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- JWT Authentication
+- bcrypt
+- Helmet
+- Express Rate Limit
+- Zod Validation
 
-GET health; POST auth/register, auth/login, auth/logout; GET, POST projects; DELETE projects/:id; GET, PUT projects/:id/files; DELETE projects/:id/files/:fileId; POST ai.
+### AI Integration
+- OpenAI-compatible API
+- Groq and Ollama support
+- Configurable AI model
+
+### Deployment & Tools
+- Git & GitHub
+- Render
+- MongoDB Atlas
+- VS Code
+
+---
+
+## 📁 Project Structure
+
+```text
+codedock/
+│
+├── client/
+│   ├── src/
+│   │   ├── main.jsx
+│   │   └── styles.css
+│   ├── index.html
+│   ├── vite.config.js
+│   └── package.json
+│
+├── server/
+│   ├── src/
+│   │   ├── index.js
+│   │   ├── app.js
+│   │   ├── models.js
+│   │   ├── ai.js
+│   │   └── app.test.js
+│   └── package.json
+│
+├── .env.example
+├── render.yaml
+└── README.md
+```
+
+---
+
+## ⚙️ Installation & Setup
+
+### 1. Clone Repository
+
+```bash
+git clone https://github.com/ankitkumar-dev07/codedock.git
+cd codedock
+```
+
+### 2. Install Dependencies
+
+```bash
+npm install
+```
+
+Requires **Node.js 22+**.
+
+### 3. Configure Environment
+
+Create a `.env` file in the root folder.
+
+```env
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_long_random_secret
+PORT=4000
+
+AI_BASE_URL=https://api.groq.com/openai/v1
+AI_MODEL=openai/gpt-oss-120b
+AI_API_KEY=your_api_key
+```
+
+### 4. Start Development Servers
+
+```bash
+npm run dev:server
+```
+
+In a second terminal:
+
+```bash
+npm run dev:client
+```
+
+Open http://localhost:5173.
+
+Never upload `.env` files, database credentials or API keys to GitHub.
+
+---
+
+## 🌐 Deployment
+
+CodeDock runs as a **single Render Web Service** that serves both the API and the frontend, with **MongoDB Atlas** as the database.
+
+- **Build Command:** `npm ci --include=dev && npm run build`
+- **Start Command:** `npm start`
+
+Set `NODE_ENV=production` and the other environment variables in Render.
+
+---
+
+## 🎨 Design Philosophy
+
+- Clean, editor-style light interface.
+- Monospace file names for a developer feel.
+- One accent colour for clear actions.
+- Simple in-app dialogs.
+
+---
+
+## 🔐 Security
+
+- Password hashing with bcrypt.
+- JWT stored in HTTP-only cookies.
+- Protected API routes and per-user projects.
+- Request validation and rate limiting.
+- Security headers.
+- Sandboxed code preview.
+
+---
+
+## 🚀 Project Goals
+
+To make writing, previewing and understanding code simple for learners and developers by combining full-stack development with AI assistance.
+
+---
+
+## 👨‍💻 Developer
+
+**Ankit Kumar**
+
+MERN Stack Developer
+
+- GitHub: https://github.com/ankitkumar-dev07
+- LinkedIn: https://www.linkedin.com/in/ankitkumar-da/
+
+---
+
+## 📄 License
+
+This project is available for educational and portfolio purposes.
+
+---
+
+<p align="center">
+  <b>CodeDock — Write. Preview. Improve.</b>
+</p>
